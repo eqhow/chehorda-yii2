@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# /api/* → внутренний путь api/ (Yii2 настроен на baseUrl /api)
+RewriteRule ^api/(.*)$ api/$1 [L]
+
+# Всё остальное → тоже в api/ (обратная совместимость)
+RewriteCond %{REQUEST_URI} !^/api
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ api/$1 [L]
